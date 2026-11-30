@@ -341,7 +341,7 @@ class SettingsViewModel @Inject constructor(
                 }
             }
 
-            val outputStream = context.contentResolver.openOutputStream(uri)
+            val outputStream = context.contentResolver.openOutputStream(uri, "wt")
                 ?: return@withContext context.getString(R.string.error_file_not_found, uri)
 
             outputStream.use { output ->
