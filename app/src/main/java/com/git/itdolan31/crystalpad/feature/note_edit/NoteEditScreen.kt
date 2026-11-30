@@ -204,21 +204,19 @@ fun NoteEditScreen(
                                 })
                         }
 
-                        if (uiState.note != null) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(stringResource(R.string.import_photo))
-                                }, onClick = {
-                                    showMenu = false
-                                    showImportImageMenu = true
-                                }, leadingIcon = {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_add_photo_alternate),
-                                        contentDescription = null
-                                    )
-                                }
-                            )
-                        }
+                        DropdownMenuItem(
+                            text = {
+                                Text(stringResource(R.string.import_photo))
+                            }, onClick = {
+                                showMenu = false
+                                showImportImageMenu = true
+                            }, leadingIcon = {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_add_photo_alternate),
+                                    contentDescription = null
+                                )
+                            }, enabled = uiState.note != null
+                        )
 
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.delete)) },
