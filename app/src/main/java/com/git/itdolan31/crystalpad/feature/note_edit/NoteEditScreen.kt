@@ -144,6 +144,7 @@ fun NoteEditScreen(
                         contentDescription = stringResource(R.string.undo)
                     )
                 }
+
                 IconButton(
                     onClick = { uiState.contentState.undoState.redo() },
                     enabled = uiState.contentState.undoState.canRedo
@@ -153,6 +154,7 @@ fun NoteEditScreen(
                         contentDescription = stringResource(R.string.redo)
                     )
                 }
+
                 IconButton(
                     onClick = {
                         viewModel.saveNote()
@@ -163,6 +165,7 @@ fun NoteEditScreen(
                         contentDescription = stringResource(R.string.save)
                     )
                 }
+
                 IconButton(
                     onClick = {
                         isPreviewMode = !isPreviewMode
@@ -179,6 +182,7 @@ fun NoteEditScreen(
                         }
                     )
                 }
+
                 Box {
                     IconButton(
                         onClick = { showMenu = true },
@@ -188,6 +192,7 @@ fun NoteEditScreen(
                             contentDescription = stringResource(R.string.more_options)
                         )
                     }
+
                     DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                         if (uiState.note?.isTrashed == true) {
                             DropdownMenuItem(
@@ -258,7 +263,7 @@ fun NoteEditScreen(
             if (previewMode) {
                 SelectionContainer {
                     Markdown(
-                        uiState.contentState.text.toString(),
+                        if (uiState.titleState.text.isNotBlank()) "# ${uiState.titleState.text}\n\n${uiState.contentState.text}" else uiState.contentState.text.toString(),
                         noteId = uiState.note?.id,
                         state = previewListState,
                         contentPadding = innerPadding,
