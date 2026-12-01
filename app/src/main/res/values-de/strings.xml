@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <resources>
 	<string name="cancel">Abbrechen</string>
 	<string name="delete">Löschen</string>
@@ -54,7 +54,6 @@
 	<string name="password_incorrect">Falsches Passwort</string>
 	<string name="format_date_title">Datumsformat</string>
 	<string name="format_time_title">Zeitformat</string>
-	<string name="font_size">Schriftgröße</string>
 	<string name="font_size_error">Die Schriftgröße muss im Bereich von 15–50 liegen</string>
 	<string name="flag_secure">Screenshots blockieren</string>
 	<string name="flag_secure_description">Verhindert Screenshots und blendet Bildschirminhalte aus</string>
@@ -114,4 +113,6 @@
 	<string name="file_name">Dateiname</string>
 	<string name="import_photo">Foto importieren</string>
 	<string name="hello">Hallo :)</string>
+	<string name="editor_font_size">Schriftgröße des Editors</string>
+	<string name="preview_font_size">Schriftgröße der Vorschau</string>
 </resources>

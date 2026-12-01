@@ -109,11 +109,17 @@ class SettingsViewModel @Inject constructor(
         initialValue = SettingsConstants.DEFAULT_TIME_PATTERN
     )
 
-    val fontSize: StateFlow<Int> = settingsRepository.fontSizeFlow.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SettingsConstants.DEFAULT_FONT_SIZE
-    )
+    val editorFontSize: StateFlow<Int> = settingsRepository.editorFontSizeFlow.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = SettingsConstants.DEFAULT_EDITOR_FONT_SIZE
+        )
+
+    val previewFontSize: StateFlow<Int> = settingsRepository.previewFontSizeFlow.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = SettingsConstants.DEFAULT_PREVIEW_FONT_SIZE
+        )
 
     val isFlagSecureEnabled: StateFlow<Boolean> = settingsRepository.flagSecureFlow.stateIn(
         scope = viewModelScope,
@@ -210,9 +216,15 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun setFontSize(size: Int) {
+    fun setEditorFontSize(size: Int) {
         viewModelScope.launch {
-            settingsRepository.saveFontSize(size)
+            settingsRepository.saveEditorFontSize(size)
+        }
+    }
+
+    fun setPreviewFontSize(size: Int) {
+        viewModelScope.launch {
+            settingsRepository.savePreviewFontSize(size)
         }
     }
 

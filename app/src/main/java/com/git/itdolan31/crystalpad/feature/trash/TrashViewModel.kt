@@ -67,12 +67,6 @@ class TrashViewModel @Inject constructor(
         initialValue = SettingsConstants.DEFAULT_TIME_PATTERN
     )
 
-    val fontSize: StateFlow<Int> = settingsRepository.fontSizeFlow.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SettingsConstants.DEFAULT_FONT_SIZE
-    )
-
     val trashRetention: StateFlow<Long> = settingsRepository.trashRetentionFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),

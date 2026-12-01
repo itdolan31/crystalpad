@@ -22,7 +22,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,7 +40,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -83,7 +81,6 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 @Composable
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 fun NoteEditScreen(
     viewModel: NoteEditViewModel, onBack: () -> Unit
 ) {
@@ -91,7 +88,8 @@ fun NoteEditScreen(
     val keepScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle()
     val datePattern by viewModel.datePattern.collectAsStateWithLifecycle()
     val timePattern by viewModel.timePattern.collectAsStateWithLifecycle()
-    val fontSize by viewModel.fontSize.collectAsStateWithLifecycle()
+    val editorFontSize by viewModel.editorFontSize.collectAsStateWithLifecycle()
+    val previewFontSize by viewModel.previewFontSize.collectAsStateWithLifecycle()
     val isTrashEnabled by viewModel.isTrashEnabled.collectAsStateWithLifecycle()
     val trashRetention by viewModel.trashRetention.collectAsStateWithLifecycle()
     val isWordWrapEnabled by viewModel.isWordWrapEnabled.collectAsStateWithLifecycle()
@@ -265,6 +263,7 @@ fun NoteEditScreen(
                     Markdown(
                         if (uiState.titleState.text.isNotBlank()) "# ${uiState.titleState.text}\n\n${uiState.contentState.text}" else uiState.contentState.text.toString(),
                         noteId = uiState.note?.id,
+                        fontSize = previewFontSize,
                         state = previewListState,
                         contentPadding = innerPadding,
                         onToggleTask = { sourceLine ->
@@ -293,14 +292,14 @@ fun NoteEditScreen(
                         state = uiState.titleState,
                         modifier = Modifier.fillMaxWidth(),
                         textStyle = LocalTextStyle.current.copy(
-                            fontSize = fontSize.sp,
+                            fontSize = editorFontSize.sp,
                             textDirection = TextDirection.Content,
-                            lineHeight = (fontSize * 1.5).sp
+                            lineHeight = (editorFontSize * 1.5).sp
                         ),
                         placeholder = {
                             Text(
                                 stringResource(R.string.title), style = LocalTextStyle.current.copy(
-                                    fontSize = fontSize.sp, textDirection = TextDirection.Content
+                                    fontSize = editorFontSize.sp, textDirection = TextDirection.Content
                                 )
                             )
                         },
@@ -326,14 +325,14 @@ fun NoteEditScreen(
                                 )
                             ),
                         textStyle = LocalTextStyle.current.copy(
-                            fontSize = fontSize.sp,
+                            fontSize = editorFontSize.sp,
                             textDirection = TextDirection.Content,
-                            lineHeight = (fontSize * 1.5).sp
+                            lineHeight = (editorFontSize * 1.5).sp
                         ),
                         placeholder = {
                             Text(
                                 stringResource(R.string.note), style = LocalTextStyle.current.copy(
-                                    fontSize = fontSize.sp, textDirection = TextDirection.Content
+                                    fontSize = editorFontSize.sp, textDirection = TextDirection.Content
                                 )
                             )
                         },
@@ -386,7 +385,6 @@ fun NoteEditScreen(
                 note = it,
                 datePattern = datePattern,
                 timePattern = timePattern,
-                fontSize = fontSize,
                 trashRetention = trashRetention
             )
         }

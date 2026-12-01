@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
 import com.git.itdolan31.crystalpad.R
+import com.git.itdolan31.crystalpad.domain.model.SettingsConstants
 
 @Composable
 fun MarkdownContent(
@@ -112,7 +114,7 @@ private fun RenderHeading(block: MdBlock.Heading) {
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
+        }.scaled()
     )
 }
 
@@ -120,7 +122,7 @@ private fun RenderHeading(block: MdBlock.Heading) {
 private fun RenderParagraph(block: MdBlock.Paragraph) {
     Text(
         text = block.content,
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.bodyLarge.scaled(),
         modifier = Modifier.padding(bottom = 12.dp),
     )
 }
@@ -156,7 +158,7 @@ private fun RenderList(
                     Text(
                         text = if (ordered) "${start + index}." else "•",
                         modifier = Modifier.width(if (ordered) 24.dp else 16.dp),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyLarge.scaled(),
                     )
                 }
                 Column(
@@ -226,7 +228,7 @@ private fun RenderCode(block: MdBlock.Code) {
         block.lang?.let {
             Text(
                 text = it,
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmall.scaled(),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 6.dp),
             )
@@ -234,7 +236,7 @@ private fun RenderCode(block: MdBlock.Code) {
         Text(
             text = block.literal,
             fontFamily = FontFamily.Monospace,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.scaled(),
         )
     }
 }
@@ -322,7 +324,16 @@ private fun RenderQuote(block: MdBlock.Quote, onToggleTask: (Int) -> Unit) {
 private fun RenderHtml(block: MdBlock.Html) {
     Text(
         text = block.literal,
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.bodyLarge.scaled(),
         modifier = Modifier.padding(bottom = 12.dp),
+    )
+}
+
+@Composable
+private fun TextStyle.scaled(): TextStyle {
+    val scale = LocalMarkdownFontSize.current / SettingsConstants.DEFAULT_PREVIEW_FONT_SIZE.toFloat()
+    return copy(
+        fontSize = fontSize * scale,
+        lineHeight = lineHeight * scale
     )
 }

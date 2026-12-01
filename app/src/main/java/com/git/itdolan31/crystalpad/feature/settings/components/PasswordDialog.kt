@@ -48,13 +48,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.git.itdolan31.crystalpad.R
 
 @Composable
 fun PasswordDialog(
     isPasswordSet: Boolean,
-    fontSize: Int,
     onDismiss: () -> Unit,
     onConfirm: (password: String, confirmPassword: String) -> Unit
 ) {
@@ -102,9 +100,7 @@ fun PasswordDialog(
                 state = passwordState,
                 modifier = Modifier.focusRequester(passwordFocusRequester),
                 textStyle = LocalTextStyle.current.copy(
-                    fontSize = fontSize.sp,
-                    textDirection = TextDirection.Content,
-                    lineHeight = (fontSize * 1.5).sp
+                    textDirection = TextDirection.Content
                 ),
                 label = { Text(stringResource(R.string.password)) },
                 trailingIcon = {
@@ -145,9 +141,7 @@ fun PasswordDialog(
                     state = confirmPasswordState,
                     modifier = Modifier.focusRequester(confirmPasswordFocusRequester),
                     textStyle = LocalTextStyle.current.copy(
-                        fontSize = fontSize.sp,
-                        textDirection = TextDirection.Content,
-                        lineHeight = (fontSize * 1.5).sp
+                        textDirection = TextDirection.Content
                     ),
                     label = {
                         Text(

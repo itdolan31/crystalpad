@@ -24,13 +24,8 @@ import androidx.biometric.compose.rememberAuthenticationLauncher
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -67,7 +62,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -81,7 +75,6 @@ fun AppLockScreen(
     val context = LocalContext.current
 
     val isBiometryEnabled by viewModel.isBiometryEnabled.collectAsStateWithLifecycle()
-    val fontSize by viewModel.fontSize.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
@@ -121,8 +114,7 @@ fun AppLockScreen(
 
     Scaffold(modifier = Modifier.imePadding(), snackbarHost = {
         SnackbarHost(
-            hostState = snackbarHostState, modifier = Modifier
-                .padding(8.dp, 0.dp)
+            hostState = snackbarHostState, modifier = Modifier.padding(8.dp, 0.dp)
         )
     }) { innerPadding ->
         Column(
@@ -141,9 +133,7 @@ fun AppLockScreen(
                 state = passwordState,
                 modifier = Modifier.focusRequester(passwordFocusRequester),
                 textStyle = LocalTextStyle.current.copy(
-                    fontSize = fontSize.sp,
-                    textDirection = TextDirection.Content,
-                    lineHeight = (fontSize * 1.5).sp
+                    textDirection = TextDirection.Content
                 ),
                 label = { Text(stringResource(R.string.password)) },
                 trailingIcon = {
@@ -176,8 +166,7 @@ fun AppLockScreen(
                             }
                         }
                     }
-                }
-            )
+                })
 
             Spacer(Modifier.height(16.dp))
 
@@ -194,8 +183,7 @@ fun AppLockScreen(
                             }
                         }
                     }
-                }
-            ) {
+                }) {
                 Text(stringResource(R.string.unlock))
             }
 

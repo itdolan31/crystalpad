@@ -52,7 +52,9 @@ class SettingsRepository(
         TimePatternType.fromName(name)
     }
 
-    val fontSizeFlow: Flow<Int> = settingsDataSource.fontSizeFlow
+    val editorFontSizeFlow: Flow<Int> = settingsDataSource.editorFontSizeFlow
+
+    val previewFontSizeFlow: Flow<Int> = settingsDataSource.previewFontSizeFlow
 
     val flagSecureFlow: Flow<Boolean> = settingsDataSource.flagSecureFlow
 
@@ -96,8 +98,12 @@ class SettingsRepository(
         settingsDataSource.saveTimePattern(pattern.name)
     }
 
-    suspend fun saveFontSize(size: Int) {
-        settingsDataSource.saveFontSize(size)
+    suspend fun saveEditorFontSize(size: Int) {
+        settingsDataSource.saveEditorFontSize(size)
+    }
+
+    suspend fun savePreviewFontSize(size: Int) {
+        settingsDataSource.savePreviewFontSize(size)
     }
 
     suspend fun saveFlagSecure(enabled: Boolean) {

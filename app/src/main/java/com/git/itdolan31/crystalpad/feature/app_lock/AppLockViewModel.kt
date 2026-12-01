@@ -20,7 +20,6 @@ package com.git.itdolan31.crystalpad.feature.app_lock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.git.itdolan31.crystalpad.core.data.repository.SettingsRepository
-import com.git.itdolan31.crystalpad.domain.model.SettingsConstants
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,12 +32,6 @@ class AppLockViewModel @Inject constructor(private val settingsRepository: Setti
     ViewModel() {
     val isBiometryEnabled: StateFlow<Boolean?> = settingsRepository.biometryFlow.stateIn(
         scope = viewModelScope, started = SharingStarted.WhileSubscribed(5000), initialValue = null
-    )
-
-    val fontSize: StateFlow<Int> = settingsRepository.fontSizeFlow.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SettingsConstants.DEFAULT_FONT_SIZE
     )
 
     suspend fun verifyPassword(input: String): Boolean {

@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.git.itdolan31.crystalpad.domain.model.SettingsConstants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.commonmark.ext.autolink.AutolinkExtension
@@ -55,11 +56,13 @@ private val markdownParser =
     ).build()
 
 val LocalNoteId = staticCompositionLocalOf<Long?> { null }
+val LocalMarkdownFontSize = staticCompositionLocalOf { SettingsConstants.DEFAULT_PREVIEW_FONT_SIZE }
 
 @Composable
 fun Markdown(
     text: String,
     noteId: Long?,
+    fontSize: Int,
     state: LazyListState = rememberLazyListState(),
     contentPadding: PaddingValues = PaddingValues(0.dp),
     onToggleTask: (sourceLine: Int) -> Unit = {},
@@ -74,7 +77,10 @@ fun Markdown(
         }
     }
 
-    CompositionLocalProvider(LocalNoteId provides noteId) {
+    CompositionLocalProvider(
+        LocalNoteId provides noteId,
+        LocalMarkdownFontSize provides fontSize
+    ) {
         blocks?.let {
             MarkdownContent(
                 it,

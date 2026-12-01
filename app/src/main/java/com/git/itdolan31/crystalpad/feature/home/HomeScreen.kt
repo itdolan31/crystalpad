@@ -65,7 +65,6 @@ fun HomeScreen(
     val sortType by viewModel.sortType.collectAsStateWithLifecycle()
     val datePattern by viewModel.datePattern.collectAsStateWithLifecycle()
     val timePattern by viewModel.timePattern.collectAsStateWithLifecycle()
-    val fontSize by viewModel.fontSize.collectAsStateWithLifecycle()
     val isTrashEnabled by viewModel.isTrashEnabled.collectAsStateWithLifecycle()
     val trashRetention by viewModel.trashRetention.collectAsStateWithLifecycle()
     val notes by viewModel.notes.collectAsStateWithLifecycle()
@@ -195,7 +194,6 @@ fun HomeScreen(
             note = uiState.selectedNote!!,
             datePattern = datePattern,
             timePattern = timePattern,
-            fontSize = fontSize,
             trashRetention = trashRetention
         )
     }

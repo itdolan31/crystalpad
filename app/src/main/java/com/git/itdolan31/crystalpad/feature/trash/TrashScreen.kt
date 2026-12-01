@@ -20,7 +20,6 @@ package com.git.itdolan31.crystalpad.feature.trash
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -42,7 +41,6 @@ import com.git.itdolan31.crystalpad.core.ui.components.DeleteConfirmationDialog
 import com.git.itdolan31.crystalpad.core.ui.components.NoteInfoDialog
 import com.git.itdolan31.crystalpad.core.ui.components.NoteItem
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TrashScreen(
     viewModel: TrashViewModel = hiltViewModel(),
@@ -52,7 +50,6 @@ fun TrashScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val datePattern by viewModel.datePattern.collectAsStateWithLifecycle()
     val timePattern by viewModel.timePattern.collectAsStateWithLifecycle()
-    val fontSize by viewModel.fontSize.collectAsStateWithLifecycle()
     val trashRetention by viewModel.trashRetention.collectAsStateWithLifecycle()
     val trashedNotes by viewModel.trashedNotes.collectAsStateWithLifecycle()
 
@@ -133,7 +130,6 @@ fun TrashScreen(
             note = uiState.selectedNote!!,
             datePattern = datePattern,
             timePattern = timePattern,
-            fontSize = fontSize,
             trashRetention = trashRetention
         )
     }

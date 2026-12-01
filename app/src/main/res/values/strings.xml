@@ -71,7 +71,6 @@
     <string name="password_incorrect">Incorrect password</string>
     <string name="format_date_title">Format date</string>
     <string name="format_time_title">Format time</string>
-    <string name="font_size">Font size</string>
     <string name="font_size_error">The font size should be in the range of 15–50</string>
     <string name="flag_secure">Block screenshots</string>
     <string name="flag_secure_description">Prevents screenshots and hides screen contents</string>
@@ -131,4 +130,6 @@
     <string name="file_name">File name</string>
     <string name="import_photo">Import photo</string>
     <string name="hello">Hello :)</string>
+    <string name="editor_font_size">Editor font size</string>
+    <string name="preview_font_size">Preview font size</string>
 </resources>

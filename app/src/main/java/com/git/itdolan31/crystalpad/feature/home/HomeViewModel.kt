@@ -70,12 +70,6 @@ class HomeViewModel @Inject constructor(
         initialValue = SettingsConstants.DEFAULT_TIME_PATTERN
     )
 
-    val fontSize: StateFlow<Int> = settingsRepository.fontSizeFlow.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SettingsConstants.DEFAULT_FONT_SIZE
-    )
-
     val isTrashEnabled: StateFlow<Boolean> = settingsRepository.trashFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),

@@ -45,7 +45,8 @@ class SettingsDataSource(private val context: Context) {
         private val TIMEOUT = longPreferencesKey("timeout")
         private val DATE_PATTERN = stringPreferencesKey("date_pattern")
         private val TIME_PATTERN = stringPreferencesKey("time_pattern")
-        private val FONT_SIZE = intPreferencesKey("font_size")
+        private val EDITOR_FONT_SIZE = intPreferencesKey("editor_font_size")
+        private val PREVIEW_FONT_SIZE = intPreferencesKey("preview_font_size")
         private val FLAG_SECURE = booleanPreferencesKey("flag_secure")
         private val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
         private val TRASH = booleanPreferencesKey("trash")
@@ -89,7 +90,9 @@ class SettingsDataSource(private val context: Context) {
 
     val timePatternFlow = preferenceFlow(TIME_PATTERN, SettingsConstants.DEFAULT_TIME_PATTERN.name)
 
-    val fontSizeFlow = preferenceFlow(FONT_SIZE, SettingsConstants.DEFAULT_FONT_SIZE)
+    val editorFontSizeFlow = preferenceFlow(EDITOR_FONT_SIZE, SettingsConstants.DEFAULT_EDITOR_FONT_SIZE)
+
+    val previewFontSizeFlow = preferenceFlow(PREVIEW_FONT_SIZE, SettingsConstants.DEFAULT_PREVIEW_FONT_SIZE)
 
     val flagSecureFlow = preferenceFlow(FLAG_SECURE, SettingsConstants.DEFAULT_FLAG_SECURE)
 
@@ -119,7 +122,9 @@ class SettingsDataSource(private val context: Context) {
 
     suspend fun saveTimePattern(pattern: String) = savePreference(TIME_PATTERN, pattern)
 
-    suspend fun saveFontSize(size: Int) = savePreference(FONT_SIZE, size)
+    suspend fun saveEditorFontSize(size: Int) = savePreference(EDITOR_FONT_SIZE, size)
+
+    suspend fun savePreviewFontSize(size: Int) = savePreference(PREVIEW_FONT_SIZE, size)
 
     suspend fun saveFlagSecure(enabled: Boolean) = savePreference(FLAG_SECURE, enabled)
 

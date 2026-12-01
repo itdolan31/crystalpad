@@ -21,7 +21,6 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import android.webkit.MimeTypeMap
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -49,7 +48,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-@OptIn(ExperimentalFoundationApi::class)
 @HiltViewModel(assistedFactory = NoteEditViewModel.Factory::class)
 class NoteEditViewModel @AssistedInject constructor(
     private val noteRepository: NoteRepository,
@@ -73,10 +71,16 @@ class NoteEditViewModel @AssistedInject constructor(
         initialValue = SettingsConstants.DEFAULT_KEEP_SCREEN_ON
     )
 
-    val fontSize: StateFlow<Int> = settingsRepository.fontSizeFlow.stateIn(
+    val editorFontSize: StateFlow<Int> = settingsRepository.editorFontSizeFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SettingsConstants.DEFAULT_FONT_SIZE
+        initialValue = SettingsConstants.DEFAULT_EDITOR_FONT_SIZE
+    )
+
+    val previewFontSize: StateFlow<Int> = settingsRepository.previewFontSizeFlow.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = SettingsConstants.DEFAULT_PREVIEW_FONT_SIZE
     )
 
     val datePattern: StateFlow<DatePatternType> = settingsRepository.datePatternFlow.stateIn(

@@ -53,7 +53,6 @@ import com.git.itdolan31.crystalpad.R
 import com.git.itdolan31.crystalpad.feature.settings.components.SettingsTextItem
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(onBack: () -> Unit, onNavigateToLicenses: () -> Unit) {
     val context = LocalContext.current

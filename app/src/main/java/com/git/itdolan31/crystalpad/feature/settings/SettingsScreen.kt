@@ -39,10 +39,8 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -67,9 +65,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -86,7 +82,6 @@ import com.git.itdolan31.crystalpad.feature.settings.components.SettingsSwitchIt
 import com.git.itdolan31.crystalpad.feature.settings.components.SettingsTextItem
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
@@ -103,7 +98,8 @@ fun SettingsScreen(
     val lockTimeout by viewModel.lockTimeout.collectAsStateWithLifecycle()
     val datePattern by viewModel.datePattern.collectAsStateWithLifecycle()
     val timePattern by viewModel.timePattern.collectAsStateWithLifecycle()
-    val fontSize by viewModel.fontSize.collectAsStateWithLifecycle()
+    val editorFontSize by viewModel.editorFontSize.collectAsStateWithLifecycle()
+    val previewFontSize by viewModel.previewFontSize.collectAsStateWithLifecycle()
     val isFlagSecureEnabled by viewModel.isFlagSecureEnabled.collectAsStateWithLifecycle()
     val isDynamicColorEnabled by viewModel.isDynamicColorEnabled.collectAsStateWithLifecycle()
     val isTrashEnabled by viewModel.isTrashEnabled.collectAsStateWithLifecycle()
@@ -117,7 +113,8 @@ fun SettingsScreen(
     var showLockTimeoutDialog by rememberSaveable { mutableStateOf(false) }
     var showDatePatternDialog by rememberSaveable { mutableStateOf(false) }
     var showTimePatternDialog by rememberSaveable { mutableStateOf(false) }
-    var showFontSizeDialog by rememberSaveable { mutableStateOf(false) }
+    var showEditorFontSizeDialog by rememberSaveable { mutableStateOf(false) }
+    var showPreviewFontSizeDialog by rememberSaveable { mutableStateOf(false) }
     var showClearTrashDialog by rememberSaveable { mutableStateOf(false) }
     var showTrashRetentionDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -180,8 +177,7 @@ fun SettingsScreen(
         },
         snackbarHost = {
             SnackbarHost(
-                hostState = snackbarHostState, modifier = Modifier
-                    .padding(8.dp, 0.dp)
+                hostState = snackbarHostState, modifier = Modifier.padding(8.dp, 0.dp)
             )
         },
     ) { innerPadding ->
@@ -241,10 +237,17 @@ fun SettingsScreen(
             )
 
             SettingsTextItem(
-                onClick = { showFontSizeDialog = true },
+                onClick = { showEditorFontSizeDialog = true },
                 icon = painterResource(R.drawable.ic_format_size),
-                title = stringResource(R.string.font_size),
-                subtitle = fontSize.toString()
+                title = stringResource(R.string.editor_font_size),
+                subtitle = editorFontSize.toString()
+            )
+
+            SettingsTextItem(
+                onClick = { showPreviewFontSizeDialog = true },
+                icon = painterResource(R.drawable.ic_format_size),
+                title = stringResource(R.string.preview_font_size),
+                subtitle = previewFontSize.toString()
             )
 
             SettingsSectionHeader(stringResource(R.string.section_screen))
@@ -359,8 +362,7 @@ fun SettingsScreen(
             )
 
             SettingsTextItem(
-                onClick = onNavigateToAbout,
-                title = stringResource(R.string.about_title)
+                onClick = onNavigateToAbout, title = stringResource(R.string.about_title)
             )
         }
     }
@@ -383,7 +385,6 @@ fun SettingsScreen(
     } else if (showPasswordDialog) {
         PasswordDialog(
             isPasswordSet = isPasswordSet,
-            fontSize = fontSize,
             onDismiss = {
                 showPasswordDialog = false
             },
@@ -453,21 +454,21 @@ fun SettingsScreen(
                     }
                 }
             })
-    } else if (showFontSizeDialog) {
-        val fontSizeState = rememberTextFieldState(fontSize.toString())
-        val fontSizeFocusRequester = remember { FocusRequester() }
+    } else if (showEditorFontSizeDialog) {
+        val editorFontSizeState = rememberTextFieldState(editorFontSize.toString())
+        val editorFontSizeFocusRequester = remember { FocusRequester() }
 
         LaunchedEffect(Unit) {
-            fontSizeFocusRequester.requestFocus()
+            editorFontSizeFocusRequester.requestFocus()
         }
 
-        AlertDialog(onDismissRequest = { showFontSizeDialog = false }, confirmButton = {
+        AlertDialog(onDismissRequest = { showEditorFontSizeDialog = false }, confirmButton = {
             TextButton(onClick = {
-                val size = fontSizeState.text.toString().toIntOrNull()
+                val size = editorFontSizeState.text.toString().toIntOrNull()
 
                 if (size != null && size in 15..50) {
-                    showFontSizeDialog = false
-                    viewModel.setFontSize(size)
+                    showEditorFontSizeDialog = false
+                    viewModel.setEditorFontSize(size)
                 } else {
                     coroutineScope.launch {
                         snackbarHostState.showSnackbar(context.getString(R.string.font_size_error))
@@ -475,7 +476,7 @@ fun SettingsScreen(
                 }
             }) { Text("OK") }
         }, dismissButton = {
-            TextButton(onClick = { showFontSizeDialog = false }) {
+            TextButton(onClick = { showEditorFontSizeDialog = false }) {
                 Text(
                     stringResource(R.string.cancel)
                 )
@@ -487,14 +488,9 @@ fun SettingsScreen(
                     .verticalScroll(rememberScrollState())
             ) {
                 OutlinedTextField(
-                    state = fontSizeState,
-                    modifier = Modifier.focusRequester(fontSizeFocusRequester),
-                    textStyle = LocalTextStyle.current.copy(
-                        fontSize = fontSize.sp,
-                        textDirection = TextDirection.Content,
-                        lineHeight = (fontSize * 1.5).sp
-                    ),
-                    label = { Text(stringResource(R.string.font_size)) },
+                    state = editorFontSizeState,
+                    modifier = Modifier.focusRequester(editorFontSizeFocusRequester),
+                    label = { Text(stringResource(R.string.editor_font_size)) },
                     inputTransformation = InputTransformation {
                         val digits = toString().filter { it.isDigit() }
                         if (toString() != digits) {
@@ -505,11 +501,73 @@ fun SettingsScreen(
                         keyboardType = KeyboardType.Number, imeAction = ImeAction.Done
                     ),
                     onKeyboardAction = {
-                        val size = fontSizeState.text.toString().toIntOrNull()
+                        val size = editorFontSizeState.text.toString().toIntOrNull()
 
                         if (size != null && size in 15..50) {
-                            showFontSizeDialog = false
-                            viewModel.setFontSize(size)
+                            showEditorFontSizeDialog = false
+                            viewModel.setEditorFontSize(size)
+                        } else {
+                            coroutineScope.launch {
+                                snackbarHostState.showSnackbar(context.getString(R.string.font_size_error))
+                            }
+                        }
+                    },
+                    lineLimits = TextFieldLineLimits.SingleLine
+                )
+            }
+        })
+    } else if (showPreviewFontSizeDialog) {
+        val previewFontSizeState = rememberTextFieldState(previewFontSize.toString())
+        val previewFontSizeFocusRequester = remember { FocusRequester() }
+
+        LaunchedEffect(Unit) {
+            previewFontSizeFocusRequester.requestFocus()
+        }
+
+        AlertDialog(onDismissRequest = { showPreviewFontSizeDialog = false }, confirmButton = {
+            TextButton(onClick = {
+                val size = previewFontSizeState.text.toString().toIntOrNull()
+
+                if (size != null && size in 15..50) {
+                    showPreviewFontSizeDialog = false
+                    viewModel.setPreviewFontSize(size)
+                } else {
+                    coroutineScope.launch {
+                        snackbarHostState.showSnackbar(context.getString(R.string.font_size_error))
+                    }
+                }
+            }) { Text("OK") }
+        }, dismissButton = {
+            TextButton(onClick = { showPreviewFontSizeDialog = false }) {
+                Text(
+                    stringResource(R.string.cancel)
+                )
+            }
+        }, text = {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                OutlinedTextField(
+                    state = previewFontSizeState,
+                    modifier = Modifier.focusRequester(previewFontSizeFocusRequester),
+                    label = { Text(stringResource(R.string.preview_font_size)) },
+                    inputTransformation = InputTransformation {
+                        val digits = toString().filter { it.isDigit() }
+                        if (toString() != digits) {
+                            replace(0, length, digits)
+                        }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number, imeAction = ImeAction.Done
+                    ),
+                    onKeyboardAction = {
+                        val size = previewFontSizeState.text.toString().toIntOrNull()
+
+                        if (size != null && size in 15..50) {
+                            showPreviewFontSizeDialog = false
+                            viewModel.setPreviewFontSize(size)
                         } else {
                             coroutineScope.launch {
                                 snackbarHostState.showSnackbar(context.getString(R.string.font_size_error))

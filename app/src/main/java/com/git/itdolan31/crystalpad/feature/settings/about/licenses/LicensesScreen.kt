@@ -20,7 +20,6 @@ package com.git.itdolan31.crystalpad.feature.settings.about.licenses
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -36,7 +35,6 @@ import com.git.itdolan31.crystalpad.R
 import com.git.itdolan31.crystalpad.feature.settings.components.SettingsTextItem
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LicensesScreen(onBack: () -> Unit) {
     val uriHandler = LocalUriHandler.current
