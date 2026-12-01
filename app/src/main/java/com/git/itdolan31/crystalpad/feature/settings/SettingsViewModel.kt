@@ -24,7 +24,8 @@ import android.webkit.MimeTypeMap
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.room.withTransaction
+import androidx.room3.immediateTransaction
+import androidx.room3.useWriterConnection
 import com.git.itdolan31.crystalpad.R
 import com.git.itdolan31.crystalpad.core.data.local.room.AppDatabase
 import com.git.itdolan31.crystalpad.core.data.local.room.entity.NoteEntity
@@ -480,16 +481,18 @@ class SettingsViewModel @Inject constructor(
                     prepared.add(note to tempDir)
                 }
 
-                database.withTransaction {
-                    prepared.forEach { (note, tempDir) ->
-                        val newId = noteRepository.insert(note)
+                database.useWriterConnection { transactor ->
+                    transactor.immediateTransaction {
+                        prepared.forEach { (note, tempDir) ->
+                            val newId = noteRepository.insert(note)
 
-                        if (tempDir != null) {
-                            val mediaDir = File(context.filesDir, "media/$newId")
-                            mediaDir.parentFile?.mkdirs()
+                            if (tempDir != null) {
+                                val mediaDir = File(context.filesDir, "media/$newId")
+                                mediaDir.parentFile?.mkdirs()
 
-                            if (!tempDir.renameTo(mediaDir)) {
-                                throw IOException("renameTo failed: $tempDir → $mediaDir")
+                                if (!tempDir.renameTo(mediaDir)) {
+                                    throw IOException("renameTo failed: $tempDir → $mediaDir")
+                                }
                             }
                         }
                     }

@@ -17,13 +17,14 @@
  */
 package com.git.itdolan31.crystalpad.core.data.local.room
 
-import androidx.room.migration.Migration
-import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.room3.migration.Migration
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
 
 object Migrations {
     val MIGRATION_1_2 = object : Migration(1, 2) {
-        override fun migrate(db: SupportSQLiteDatabase) {
-            db.apply {
+        override suspend fun migrate(connection: SQLiteConnection) {
+            connection.apply {
                 execSQL(
                     """
                         CREATE TABLE notes_new (

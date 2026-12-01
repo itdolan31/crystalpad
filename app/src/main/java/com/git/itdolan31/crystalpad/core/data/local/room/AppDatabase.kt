@@ -18,9 +18,10 @@
 package com.git.itdolan31.crystalpad.core.data.local.room
 
 import android.content.Context
-import androidx.room.Database
-import androidx.room.Room
-import androidx.room.RoomDatabase
+import androidx.room3.Database
+import androidx.room3.Room
+import androidx.room3.RoomDatabase
+import androidx.sqlite.driver.AndroidSQLiteDriver
 import com.git.itdolan31.crystalpad.core.data.local.room.dao.NoteDao
 import com.git.itdolan31.crystalpad.core.data.local.room.entity.NoteEntity
 
@@ -40,7 +41,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context = context.applicationContext,
                     klass = AppDatabase::class.java,
                     name = "crystalpad_database"
-                ).addMigrations(Migrations.MIGRATION_1_2).build()
+                ).setDriver(AndroidSQLiteDriver()).addMigrations(Migrations.MIGRATION_1_2).build()
                 INSTANCE = instance
                 instance
             }
