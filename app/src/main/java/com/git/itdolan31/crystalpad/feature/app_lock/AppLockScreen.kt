@@ -21,10 +21,10 @@ import androidx.biometric.AuthenticationRequest.Companion.biometricRequest
 import androidx.biometric.AuthenticationResult
 import androidx.biometric.BiometricManager
 import androidx.biometric.compose.rememberAuthenticationLauncher
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -40,8 +40,6 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,7 +49,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -76,12 +73,12 @@ fun AppLockScreen(
 
     val isBiometryEnabled by viewModel.isBiometryEnabled.collectAsStateWithLifecycle()
 
-    val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     var hasBiometric by remember { mutableStateOf<Boolean?>(null) }
     val passwordState = rememberTextFieldState()
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     val passwordFocusRequester = remember { FocusRequester() }
+    var isPasswordError by remember { mutableStateOf(false) }
 
     val biometricRequest = remember {
         biometricRequest(
@@ -112,18 +109,13 @@ fun AppLockScreen(
         }
     }
 
-    Scaffold(modifier = Modifier.imePadding(), snackbarHost = {
-        SnackbarHost(
-            hostState = snackbarHostState, modifier = Modifier.padding(8.dp, 0.dp)
-        )
-    }) { innerPadding ->
+    Scaffold(modifier = Modifier.imePadding()) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(innerPadding),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+                .padding(innerPadding)
+                .padding(48.dp, 48.dp, 48.dp)
         ) {
             Text(stringResource(R.string.welcome), style = MaterialTheme.typography.headlineLarge)
 
@@ -131,7 +123,9 @@ fun AppLockScreen(
 
             OutlinedSecureTextField(
                 state = passwordState,
-                modifier = Modifier.focusRequester(passwordFocusRequester),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(passwordFocusRequester),
                 textStyle = LocalTextStyle.current.copy(
                     textDirection = TextDirection.Content
                 ),
@@ -148,6 +142,10 @@ fun AppLockScreen(
                         )
                     }
                 },
+                supportingText = if (isPasswordError) {
+                    { Text(stringResource(R.string.wrong_password)) }
+                } else null,
+                isError = isPasswordError,
                 textObfuscationMode = if (passwordVisible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
                 keyboardOptions = KeyboardOptions(
                     autoCorrectEnabled = false,
@@ -159,11 +157,7 @@ fun AppLockScreen(
                         if (viewModel.verifyPassword(passwordState.text.toString())) {
                             onUnlocked()
                         } else {
-                            coroutineScope.launch {
-                                snackbarHostState.showSnackbar(
-                                    message = context.getString(R.string.wrong_password)
-                                )
-                            }
+                            isPasswordError = true
                         }
                     }
                 })
@@ -176,14 +170,11 @@ fun AppLockScreen(
                         if (viewModel.verifyPassword(passwordState.text.toString())) {
                             onUnlocked()
                         } else {
-                            coroutineScope.launch {
-                                snackbarHostState.showSnackbar(
-                                    message = context.getString(R.string.wrong_password)
-                                )
-                            }
+                            isPasswordError = true
                         }
                     }
-                }) {
+                }, modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(stringResource(R.string.unlock))
             }
 
@@ -191,7 +182,8 @@ fun AppLockScreen(
                 Button(
                     onClick = {
                         biometricLauncher.launch(biometricRequest)
-                    }) {
+                    }, modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(stringResource(R.string.unlock_with_biometrics))
                 }
             }
