@@ -111,7 +111,7 @@
     <string name="error_name_already_exists">Файл с таким именем уже существует</string>
     <string name="error_name_too_long">Имя слишком длинное</string>
     <string name="file_name">Имя файла</string>
-    <string name="import_photo">Импортировать фото</string>
+    <string name="import_photo">Импорт фото</string>
     <string name="hello">Привет :)</string>
     <string name="editor_font_size">Размер шрифта редактора</string>
     <string name="preview_font_size">Размер шрифта предпросмотра</string>
