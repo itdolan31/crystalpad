@@ -132,4 +132,6 @@
     <string name="hello">Hello :)</string>
     <string name="editor_font_size">Editor font size</string>
     <string name="preview_font_size">Preview font size</string>
+    <string name="open_note_in_preview">Open notes in preview</string>
+    <string name="open_note_in_preview_description">Show note immediately in reading mode instead of editor</string>
 </resources>

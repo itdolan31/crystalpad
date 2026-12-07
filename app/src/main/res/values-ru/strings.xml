@@ -115,4 +115,6 @@
     <string name="hello">Привет :)</string>
     <string name="editor_font_size">Размер шрифта редактора</string>
     <string name="preview_font_size">Размер шрифта предпросмотра</string>
+    <string name="open_note_in_preview">Открывать заметки в просмотре</string>
+    <string name="open_note_in_preview_description">Показывать заметку сразу в режиме чтения, а не в редакторе</string>
 </resources>

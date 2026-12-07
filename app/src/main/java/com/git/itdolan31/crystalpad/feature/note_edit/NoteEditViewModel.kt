@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -116,7 +117,19 @@ class NoteEditViewModel @AssistedInject constructor(
     private var saveJob: Job? = null
 
     init {
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isPreviewMode = settingsRepository.openNoteInPreviewFlow.first()
+                )
+            }
+        }
+
         loadNote()
+    }
+
+    fun togglePreviewMode() {
+        _uiState.update { it.copy(isPreviewMode = !it.isPreviewMode) }
     }
 
     fun saveNote() {

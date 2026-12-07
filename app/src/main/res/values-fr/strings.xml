@@ -115,4 +115,6 @@
     <string name="hello">Bonjour :)</string>
     <string name="editor_font_size">Taille de police de l\'éditeur</string>
     <string name="preview_font_size">Taille de police de l\'aperçu</string>
+    <string name="open_note_in_preview">Ouvrir les notes en aperçu</string>
+    <string name="open_note_in_preview_description">Afficher la note immédiatement en mode lecture au lieu de l\'éditeur</string>
 </resources>

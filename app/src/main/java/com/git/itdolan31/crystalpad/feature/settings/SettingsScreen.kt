@@ -105,6 +105,7 @@ fun SettingsScreen(
     val isTrashEnabled by viewModel.isTrashEnabled.collectAsStateWithLifecycle()
     val trashRetention by viewModel.trashRetention.collectAsStateWithLifecycle()
     val isWordWrapEnabled by viewModel.isWordWrapEnabled.collectAsStateWithLifecycle()
+    val openNoteInPreview by viewModel.openNoteInPreview.collectAsStateWithLifecycle()
     val notes by viewModel.notes.collectAsStateWithLifecycle()
     val trashedNotes by viewModel.trashedNotes.collectAsStateWithLifecycle()
 
@@ -248,6 +249,14 @@ fun SettingsScreen(
                 icon = painterResource(R.drawable.ic_format_size),
                 title = stringResource(R.string.preview_font_size),
                 subtitle = previewFontSize.toString()
+            )
+
+            SettingsSwitchItem(
+                onClick = viewModel::setOpenNoteInPreview,
+                icon = painterResource(R.drawable.ic_visibility),
+                title = stringResource(R.string.open_note_in_preview),
+                subtitle = stringResource(R.string.open_note_in_preview_description),
+                checked = openNoteInPreview
             )
 
             SettingsSectionHeader(stringResource(R.string.section_screen))

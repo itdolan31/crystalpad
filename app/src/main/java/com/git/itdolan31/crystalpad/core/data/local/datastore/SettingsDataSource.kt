@@ -52,6 +52,7 @@ class SettingsDataSource(private val context: Context) {
         private val TRASH = booleanPreferencesKey("trash")
         private val TRASH_RETENTION = longPreferencesKey("trash_retention")
         private val WORD_WRAP = booleanPreferencesKey("word_wrap")
+        private val OPEN_NOTE_IN_PREVIEW = booleanPreferencesKey("open_note_in_preview")
     }
 
     private fun <T> preferenceFlow(
@@ -105,6 +106,8 @@ class SettingsDataSource(private val context: Context) {
 
     val wordWrapFlow = preferenceFlow(WORD_WRAP, SettingsConstants.DEFAULT_WORD_WRAP)
 
+    val openNoteInPreviewFlow = preferenceFlow(OPEN_NOTE_IN_PREVIEW, SettingsConstants.DEFAULT_OPEN_NOTE_IN_PREVIEW)
+
     suspend fun saveTheme(theme: String) = savePreference(THEME, theme)
 
     suspend fun saveSortType(sortType: String) = savePreference(SORT_TYPE, sortType)
@@ -135,6 +138,8 @@ class SettingsDataSource(private val context: Context) {
     suspend fun saveTrashRetention(seconds: Long) = savePreference(TRASH_RETENTION, seconds)
 
     suspend fun saveWordWrap(enabled: Boolean) = savePreference(WORD_WRAP, enabled)
+
+    suspend fun saveOpenNoteInPreview(enabled: Boolean) = savePreference(OPEN_NOTE_IN_PREVIEW, enabled)
 
     suspend fun migrateTrashRetentionIfNeeded() {
         context.dataStore.edit { preferences ->

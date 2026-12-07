@@ -29,7 +29,8 @@ data class NoteEditUiState(
     val originalContent: String = "",
     val isDeleted: Boolean = false,
     val images: List<File> = emptyList(),
-    val selectedImages: List<File> = emptyList()
+    val selectedImages: List<File> = emptyList(),
+    val isPreviewMode: Boolean = false
 ) {
     fun canSave(): Boolean {
         val title = titleState.text.toString()

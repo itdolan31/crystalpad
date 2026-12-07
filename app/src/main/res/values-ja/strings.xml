@@ -115,4 +115,6 @@
     <string name="hello">こんにちは :)</string>
     <string name="editor_font_size">エディターのフォントサイズ</string>
     <string name="preview_font_size">プレビューのフォントサイズ</string>
+    <string name="open_note_in_preview">ノートをプレビューで開く</string>
+    <string name="open_note_in_preview_description">ノートをエディタではなく閲覧モードですぐに表示する</string>
 </resources>

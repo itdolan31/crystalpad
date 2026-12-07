@@ -152,6 +152,12 @@ class SettingsViewModel @Inject constructor(
         initialValue = SettingsConstants.DEFAULT_WORD_WRAP
     )
 
+    val openNoteInPreview: StateFlow<Boolean> = settingsRepository.openNoteInPreviewFlow.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = SettingsConstants.DEFAULT_OPEN_NOTE_IN_PREVIEW
+    )
+
     val notes: StateFlow<List<NoteEntity>> = noteRepository.getNotes().stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -256,6 +262,12 @@ class SettingsViewModel @Inject constructor(
     fun setWordWrapEnabled(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.saveWordWrap(enabled)
+        }
+    }
+
+    fun setOpenNoteInPreview(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.saveOpenNoteInPreview(enabled)
         }
     }
 

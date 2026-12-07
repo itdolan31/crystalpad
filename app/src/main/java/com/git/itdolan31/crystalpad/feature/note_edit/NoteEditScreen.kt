@@ -95,7 +95,6 @@ fun NoteEditScreen(
     val isWordWrapEnabled by viewModel.isWordWrapEnabled.collectAsStateWithLifecycle()
 
     var pendingUri by remember { mutableStateOf<Uri?>(null) }
-    var isPreviewMode by rememberSaveable { mutableStateOf(false) }
     var showMenu by rememberSaveable { mutableStateOf(false) }
     var showImportImageMenu by rememberSaveable { mutableStateOf(false) }
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
@@ -165,15 +164,13 @@ fun NoteEditScreen(
                 }
 
                 IconButton(
-                    onClick = {
-                        isPreviewMode = !isPreviewMode
-                    }) {
+                    onClick = viewModel::togglePreviewMode) {
                     Icon(
-                        painter = if (isPreviewMode) {
+                        painter = if (uiState.isPreviewMode) {
                             painterResource(R.drawable.ic_edit)
                         } else {
                             painterResource(R.drawable.ic_visibility)
-                        }, contentDescription = if (isPreviewMode) {
+                        }, contentDescription = if (uiState.isPreviewMode) {
                             stringResource(R.string.editor)
                         } else {
                             stringResource(R.string.preview)
@@ -257,7 +254,7 @@ fun NoteEditScreen(
         val previewListState = rememberLazyListState()
         val editorScrollState = rememberScrollState()
 
-        Crossfade(targetState = isPreviewMode, label = "preview") { previewMode ->
+        Crossfade(targetState = uiState.isPreviewMode, label = "preview") { previewMode ->
             if (previewMode) {
                 SelectionContainer {
                     Markdown(

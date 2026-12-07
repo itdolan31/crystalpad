@@ -66,6 +66,8 @@ class SettingsRepository(
 
     val wordWrapFlow: Flow<Boolean> = settingsDataSource.wordWrapFlow
 
+    val openNoteInPreviewFlow: Flow<Boolean> = settingsDataSource.openNoteInPreviewFlow
+
     suspend fun saveTheme(theme: ThemeType) {
         settingsDataSource.saveTheme(theme.name)
     }
@@ -124,6 +126,10 @@ class SettingsRepository(
 
     suspend fun saveWordWrap(enabled: Boolean) {
         settingsDataSource.saveWordWrap(enabled)
+    }
+
+    suspend fun saveOpenNoteInPreview(enabled: Boolean) {
+        settingsDataSource.saveOpenNoteInPreview(enabled)
     }
 
     suspend fun migrateTrashRetentionIfNeeded() {

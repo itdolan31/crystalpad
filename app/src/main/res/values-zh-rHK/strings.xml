@@ -115,4 +115,6 @@
     <string name="hello">你好 :)</string>
     <string name="editor_font_size">編輯器字體大小</string>
     <string name="preview_font_size">預覽字體大小</string>
+    <string name="open_note_in_preview">在預覽中開啟筆記</string>
+    <string name="open_note_in_preview_description">直接在閱讀模式下顯示筆記，而不是在編輯器中</string>
 </resources>
