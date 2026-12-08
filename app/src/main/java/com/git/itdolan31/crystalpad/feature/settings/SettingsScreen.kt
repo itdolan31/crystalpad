@@ -199,7 +199,7 @@ fun SettingsScreen(
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 SettingsSwitchItem(
-                    onClick = { viewModel.setDynamicColorEnabled(it) },
+                    onClick = viewModel::setDynamicColorEnabled,
                     icon = painterResource(R.drawable.ic_palette),
                     title = stringResource(R.string.dynamic_color_title),
                     subtitle = stringResource(R.string.dynamic_color_subtitle),
@@ -262,7 +262,7 @@ fun SettingsScreen(
             SettingsSectionHeader(stringResource(R.string.section_screen))
 
             SettingsSwitchItem(
-                onClick = { viewModel.setKeepScreenOn(it) },
+                onClick = viewModel::setKeepScreenOn,
                 icon = painterResource(R.drawable.ic_mobile_lock_portrait),
                 title = stringResource(R.string.keep_screen_on),
                 subtitle = stringResource(R.string.keep_screen_on_description),
@@ -270,7 +270,7 @@ fun SettingsScreen(
             )
 
             SettingsSwitchItem(
-                onClick = { viewModel.setWordWrapEnabled(it) },
+                onClick = viewModel::setWordWrapEnabled,
                 icon = painterResource(R.drawable.ic_wrap_text),
                 title = stringResource(R.string.word_wrap_title),
                 subtitle = stringResource(R.string.word_wrap_description),
@@ -315,7 +315,7 @@ fun SettingsScreen(
             )
 
             SettingsSwitchItem(
-                onClick = { viewModel.setFlagSecureEnabled(it) },
+                onClick = viewModel::setFlagSecureEnabled,
                 icon = painterResource(R.drawable.ic_screenshot_monitor),
                 title = stringResource(R.string.flag_secure),
                 subtitle = stringResource(R.string.flag_secure_description),
