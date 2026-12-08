@@ -1,0 +1,8 @@
+New:
+• Added font size settings for viewing and editing modes
+• Added the ability to configure how notes are opened
+
+Changes:
+• Existing files are now overwritten during export
+• Updated the lock screen
+• Empty titles are no longer displayed on note cards

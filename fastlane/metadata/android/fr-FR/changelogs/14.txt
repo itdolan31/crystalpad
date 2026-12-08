@@ -1,0 +1,8 @@
+Nouveau :
+• Ajout de paramètres de taille de police pour les modes de lecture et d'édition
+• Ajout de la possibilité de configurer l'ouverture des notes
+
+Modifications :
+• Les fichiers existants sont désormais écrasés lors de l'exportation
+• Écran de verrouillage mis à jour
+• Les titres vides ne sont plus affichés sur les cartes de notes

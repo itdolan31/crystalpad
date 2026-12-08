@@ -1,0 +1,8 @@
+Neu:
+• Einstellungen für die Schriftgröße im Anzeige- und Bearbeitungsmodus hinzugefügt
+• Option hinzugefügt, um festzulegen, wie Notizen geöffnet werden
+
+Änderungen:
+• Vorhandene Dateien werden beim Export jetzt überschrieben
+• Sperrbildschirm aktualisiert
+• Leere Titel werden auf Notizkarten nicht mehr angezeigt

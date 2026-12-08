@@ -1,0 +1,8 @@
+Nuevo:
+• Se agregaron ajustes de tamaño de fuente para los modos de visualización y edición
+• Se agregó la opción de configurar cómo se abren las notas
+
+Cambios:
+• Los archivos existentes ahora se sobrescriben durante la exportación
+• Pantalla de bloqueo actualizada
+• Los títulos vacíos ya no se muestran en las tarjetas de notas
