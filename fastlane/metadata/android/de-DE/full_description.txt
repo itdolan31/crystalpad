@@ -6,6 +6,7 @@ Hauptmerkmale:
 
 • Datenschutz zuerst: Keine Datenerfassung, kein Tracking und keine Internetberechtigung erforderlich.
 • Lokale Speicherung: Alle Ihre Notizen werden auf Ihrem Gerät in einer Room-Datenbank gespeichert.
+• Markdown-Unterstützung: Schreiben Sie in Markdown und wechseln Sie zu einer formatierten Vorschau.
 • Leichtgewicht: Schneller Start und geringer Ressourcenverbrauch.
 
 Ein sauberer und einfacher Notizblock, der Ihre Privatsphäre respektiert.

@@ -6,6 +6,7 @@ Caractéristiques principales :
 
 • Priorité à la confidentialité : aucune collecte de données, aucun suivi et aucune autorisation internet requise.
 • Stockage local : Toutes vos notes sont stockées sur votre appareil via la base de données Room.
+• Prise en charge de Markdown : écrivez en Markdown et basculez vers un aperçu formaté.
 • Léger : démarrage rapide et faible utilisation des ressources.
 
 Un bloc-notes simple et épuré qui respecte votre vie privée.
