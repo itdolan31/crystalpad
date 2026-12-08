@@ -81,19 +81,23 @@ fun NoteItem(
                     .weight(1f)
                     .padding(8.dp)
             ) {
-                Text(
-                    note.title,
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.titleMedium,
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1
-                )
+                if (note.title.isNotBlank()) {
+                    Text(
+                        note.title,
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.titleMedium,
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1
+                    )
+                }
+
                 Text(
                     note.content,
                     style = MaterialTheme.typography.bodyMedium,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 3
                 )
+
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         painter = painterResource(R.drawable.ic_date_range),
@@ -101,7 +105,9 @@ fun NoteItem(
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.primary,
                     )
+
                     Spacer(Modifier.width(4.dp))
+
                     Text(
                         formatDateTime(
                             if (note.isTrashed && note.trashedAt != null && trashRetention != null) {
@@ -113,14 +119,18 @@ fun NoteItem(
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodySmall
                     )
+
                     Spacer(Modifier.width(8.dp))
+
                     Icon(
                         painter = painterResource(R.drawable.ic_schedule),
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.primary,
                     )
+
                     Spacer(Modifier.width(4.dp))
+
                     Text(
                         formatDateTime(
                             if (note.isTrashed && note.trashedAt != null && trashRetention != null) {
@@ -134,6 +144,7 @@ fun NoteItem(
                     )
                 }
             }
+
             Box {
                 IconButton(
                     onClick = { showMenu = true },
@@ -144,6 +155,7 @@ fun NoteItem(
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
+
                 DropdownMenu(
                     expanded = showMenu, onDismissRequest = { showMenu = false }) {
                     if (note.isTrashed) {
@@ -160,6 +172,7 @@ fun NoteItem(
                                 )
                             })
                     }
+
                     DropdownMenuItem(text = {
                         Text(stringResource(R.string.delete))
                     }, onClick = {
@@ -171,6 +184,7 @@ fun NoteItem(
                             contentDescription = null
                         )
                     })
+
                     DropdownMenuItem(text = { Text(stringResource(R.string.info)) }, onClick = {
                         showMenu = false
                         onInfoClick()
