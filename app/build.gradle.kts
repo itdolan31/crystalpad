@@ -14,7 +14,7 @@ android {
     namespace = "com.git.itdolan31.crystalpad"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 
